@@ -8,6 +8,6 @@ import org.springframework.web.bind.annotation.RequestBody;
 @FeignClient(name = "inventory-service", path="/inventory")
 public interface InventoryOpenFeignClient {
 
-    @PutMapping("/products/reduce-stock")
+    @PutMapping("/products/reduce-stocks")
     Double reduceStocks(@RequestBody OrderRequestDto orderRequestDto);
 }
