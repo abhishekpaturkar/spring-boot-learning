@@ -1,11 +1,11 @@
 package com.abhishek.module12.order_service.controller;
 
 
-import com.abhishek.module12.order_service.clients.InventoryOpenFeignClient;
 import com.abhishek.module12.order_service.dto.OrderRequestDto;
 import com.abhishek.module12.order_service.service.OrdersService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -19,9 +19,12 @@ public class OrdersController {
 
     private final OrdersService ordersService;
 
+    @Value("${my.variable}")
+    private String myVariable;
+
     @GetMapping("/helloOrders")
     public String helloOrders(@RequestHeader("X-User-Id") Long userId) {
-        return "Hello from orders service, user id is : " + userId;
+        return "Hello from orders service, user id is : " + userId + " My Variable is : " + myVariable;
     }
 
     @GetMapping
