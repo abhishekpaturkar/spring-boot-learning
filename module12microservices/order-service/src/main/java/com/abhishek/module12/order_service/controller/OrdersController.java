@@ -1,11 +1,13 @@
 package com.abhishek.module12.order_service.controller;
 
 
+import com.abhishek.module12.order_service.config.FeaturesEnableConfig;
 import com.abhishek.module12.order_service.dto.OrderRequestDto;
 import com.abhishek.module12.order_service.service.OrdersService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.cloud.context.config.annotation.RefreshScope;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -15,15 +17,22 @@ import java.util.List;
 @RequiredArgsConstructor
 @RequestMapping("/core")
 @Slf4j
+@RefreshScope
 public class OrdersController {
 
     private final OrdersService ordersService;
+
+    private final FeaturesEnableConfig featuresEnableConfig;
 
     @Value("${my.variable}")
     private String myVariable;
 
     @GetMapping("/helloOrders")
     public String helloOrders(@RequestHeader("X-User-Id") Long userId) {
+        if(featuresEnableConfig.isUserTrackingEnabled()) {
+            return "User tracking enabled, my variable is : " + myVariable;
+        }
+
         return "Hello from orders service, user id is : " + userId + " My Variable is : " + myVariable;
     }
 
